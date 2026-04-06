@@ -1,4 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) starter boilerplate with auth, db helpers, UI setup, and app routing.
+
+## Use As Template (Single Command)
+
+You can create a new project from this repo with one command.
+
+1. Add `create-from-template.sh` to this repository (already included).
+2. Push this repository to GitHub.
+3. Run:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/josephT273/next-template/main/create-from-template.sh) josephT273/next-template <new-project-name>
+```
+
+Example:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/josephT273/next-template/main/create-from-template.sh) josephT273/next-template my-saas
+```
+
+What it does:
+- clones the template
+- renames `package.json` project name
+- creates `.env` from `.env.example` (if needed)
+- installs dependencies
+- re-initializes git so your new project starts clean
+
+### degit Alternative
+
+If process substitution (`bash <(curl ...)`) is not available in your shell, use `degit`:
+
+```bash
+npx degit josephT273/next-template my-saas && cd my-saas && cp .env.example .env && pnpm install
+```
+
+Then update `package.json` name manually (or run your own rename script).
+
+## Postgres (Docker)
+
+This boilerplate includes a minimal PostgreSQL container in `docker-compose.yml`.
+
+- image: `postgres:16-alpine`
+- host port: `54321` (mapped to container `5432`)
+- database: `app_db`
+- user: `app_user`
+- password: `app_password`
+
+Run Postgres:
+
+```bash
+docker compose up -d
+```
+
+Stop Postgres:
+
+```bash
+docker compose down
+```
+
+The default `.env.example` now uses:
+
+```env
+DATABASE_URL="postgresql://app_user:app_password@localhost:54321/app_db"
+```
 
 ## Getting Started
 
